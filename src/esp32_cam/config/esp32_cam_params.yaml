@@ -1,0 +1,71 @@
+# ESP32-CAM Configuration Parameters
+# Author: VbsmRobotic
+# GitHub: https://github.com/VbsmRobotic/esp32_cam_ros2
+
+esp32_cam_node:
+  ros__parameters:
+    # =============================================================================
+    # CAMERA CONNECTION PARAMETERS
+    # =============================================================================
+    camera_url: "http://192.168.1.100:81/stream"  # ESP32-CAM stream URL (change IP to your ESP32-CAM)
+    frame_id: "camera"  # TF frame name for camera (used by navigation and visualization)
+    
+    # =============================================================================
+    # IMAGE PARAMETERS
+    # =============================================================================
+    image_width: 640  # Image width in pixels (common resolutions: 320, 640, 1280)
+    image_height: 480  # Image height in pixels (common resolutions: 240, 480, 720)
+    fps: 30.0  # Frames per second (higher = more data, lower = less bandwidth)
+    quality: 10  # JPEG quality (1-63, lower = better quality, higher = more compression)
+    image_encoding: "bgr8"  # Image encoding format (bgr8, rgb8, mono8)
+    
+    # =============================================================================
+    # CAMERA SETTINGS PARAMETERS
+    # =============================================================================
+    brightness: 0  # Brightness adjustment (-100 to 100, 0 = default)
+    contrast: 0  # Contrast adjustment (-100 to 100, 0 = default)
+    saturation: 0  # Saturation adjustment (-100 to 100, 0 = default)
+    auto_exposure: true  # Enable automatic exposure control
+    auto_white_balance: true  # Enable automatic white balance
+    
+    # =============================================================================
+    # NETWORK PARAMETERS (for ESP32-CAM configuration)
+    # =============================================================================
+    wifi_ssid: "ESP32-CAM"  # WiFi network name for ESP32-CAM
+    wifi_password: "12345678"  # WiFi password for ESP32-CAM
+    stream_port: 81  # HTTP stream port (default: 81)
+    control_port: 80  # HTTP control port (default: 80)
+    
+    # =============================================================================
+    # ESP32-CAM HARDWARE SPECIFICATIONS (for reference)
+    # =============================================================================
+    camera_model: "OV2640"  # Camera sensor model (OV2640, OV3660)
+    flash_led_pin: 4  # Flash LED pin number
+    red_led_pin: 33  # Red LED pin number
+    resolution: "VGA"  # Camera resolution (QQVGA, QVGA, VGA, SVGA, XGA, SXGA, UXGA)
+    jpeg_quality: 10  # JPEG compression quality (1-63)
+    frame_size: "VGA"  # Frame size setting
+    
+    # =============================================================================
+    # PERFORMANCE PARAMETERS (for optimization)
+    # =============================================================================
+    buffer_size: 1  # Number of frames to buffer (1 = no buffering)
+    timeout_ms: 5000  # Connection timeout in milliseconds
+    retry_count: 3  # Number of retry attempts for failed connections
+    retry_delay: 2.0  # Delay between retries in seconds
+    
+    # =============================================================================
+    # VISUALIZATION PARAMETERS (for RViz2 and image viewers)
+    # =============================================================================
+    show_timestamp: true  # Show timestamp overlay on image
+    show_fps: true  # Show FPS counter on image
+    show_resolution: true  # Show resolution info on image
+    overlay_alpha: 0.7  # Transparency of overlay (0.0 = transparent, 1.0 = opaque)
+    
+    # =============================================================================
+    # DEBUGGING PARAMETERS (for troubleshooting)
+    # =============================================================================
+    debug_mode: false  # Enable debug logging
+    save_images: false  # Save captured images to disk
+    save_path: "/tmp/esp32_cam_images/"  # Path to save images
+    log_level: "INFO"  # Logging level (DEBUG, INFO, WARN, ERROR)

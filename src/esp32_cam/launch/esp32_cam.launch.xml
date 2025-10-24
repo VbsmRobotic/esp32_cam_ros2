@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+    <!--
+    ESP32-CAM Launch File
+
+    Author: VbsmRobotic
+    GitHub: https://github.com/VbsmRobotic/esp32_cam_ros2
+    -->
+<launch>
+    <node name="esp32_cam_node" 
+          pkg="esp32_cam" 
+          exec="esp32_cam_node" 
+          output="screen"
+          respawn="true"
+          respawn_delay="2.0">
+        <param from="$(find-pkg-share esp32_cam)/config/esp32_cam_params.yaml"/>
+    </node>
+</launch>

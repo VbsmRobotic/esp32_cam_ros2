@@ -1,0 +1,19 @@
+# ROS 2 build and install directories
+build/
+install/
+log/
+
+# ROS 2 generated files
+*.pyc
+__pycache__/
+.ros/
+.vscode/
+
+# Dependencies
+deps/
+
+# Other common ignored files
+*.swp
+*~
+.#*
+.DS_Store
