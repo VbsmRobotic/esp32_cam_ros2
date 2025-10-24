@@ -92,10 +92,10 @@ void Esp32CamNode::load_parameters()
 void Esp32CamNode::setup_ros2_interfaces()
 {
     // Create image transport
-    image_transport::ImageTransport it(shared_from_this());
+    image_transport_ = std::make_shared<image_transport::ImageTransport>(shared_from_this());
     
     // Create publishers
-    image_pub_ = it.advertise("image_raw", 1);
+    image_pub_ = image_transport_->advertise("image_raw", 1);
     camera_info_pub_ = this->create_publisher<sensor_msgs::msg::CameraInfo>(
         "camera_info", rclcpp::QoS(1).reliable());
     status_pub_ = this->create_publisher<std_msgs::msg::String>(
