@@ -91,15 +91,15 @@ void Esp32CamNode::load_parameters()
 
 void Esp32CamNode::setup_ros2_interfaces()
 {
-    // Create image transport
-    image_transport_ = std::make_shared<image_transport::ImageTransport>(shared_from_this());
-    
-    // Create publishers
-    image_pub_ = image_transport_->advertise("image_raw", 1);
+    // Create publishers directly without image_transport for now
     camera_info_pub_ = this->create_publisher<sensor_msgs::msg::CameraInfo>(
         "camera_info", rclcpp::QoS(1).reliable());
     status_pub_ = this->create_publisher<std_msgs::msg::String>(
         "esp32_cam/status", rclcpp::QoS(1).reliable());
+    
+    // Create image publisher directly
+    image_pub_ = this->create_publisher<sensor_msgs::msg::Image>(
+        "image_raw", rclcpp::QoS(1).reliable());
     
     // Setup camera info
     setup_camera_info();
@@ -242,7 +242,7 @@ void Esp32CamNode::publish_image()
     cv_image.image = frame;
     
     // Publish image
-    image_pub_.publish(cv_image.toImageMsg());
+    image_pub_->publish(*cv_image.toImageMsg());
     
     // Update timing
     last_capture_time_ = std::chrono::steady_clock::now();

@@ -32,8 +32,7 @@ public:
 
 private:
   // ROS2 Publishers and Subscribers
-  std::shared_ptr<image_transport::ImageTransport> image_transport_;
-  image_transport::Publisher image_pub_;
+  rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr image_pub_;
   rclcpp::Publisher<sensor_msgs::msg::CameraInfo>::SharedPtr camera_info_pub_;
   rclcpp::Publisher<std_msgs::msg::String>::SharedPtr status_pub_;
   
